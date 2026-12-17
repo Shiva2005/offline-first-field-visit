@@ -26,6 +26,9 @@ flutter pub get
 flutter run
 ```
 
+## Screen Recording Link
+https://drive.google.com/file/d/1JyAuWLLFwOELBHB1R598kytrG4nJuUAL/view?usp=sharing
+
 ## Local storage and sync behavior
 
 Visits are serialized as JSON and saved in SharedPreferences. The sync endpoint is a local simulation, not a real server. When a simulated attempt succeeds, the visit is marked synced and saved again. When it fails, the visit stays stored locally in the pending state. Use Retry to try pending visits again.
