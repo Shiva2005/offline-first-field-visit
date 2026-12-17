@@ -1,24 +1,36 @@
-# Offline First Field Visit
+# Offline-First Field Visit App
 
-A Flutter app for field agents to record shop visits offline. Visits are saved on the device and queued for sync when connectivity is available.
+A Flutter app for recording shop visits. Visit records are stored on the device with SharedPreferences, so they remain available after the app restarts and can be logged without an internet connection.
 
-## Features
+## Current features
 
-- Today's visits with synced, pending, and failed counts.
-- Visit form with shop name, outcome, optional note, and optional photo.
-- Local persistence with `shared_preferences` and app-local photo storage.
-- Connectivity-aware sync with retry status and duplicate-submission protection.
+- View saved visits in the visits list, including shop name, outcome, note, time and sync state.
+- Add a visit with a required shop name, an outcome and an optional note.
+- Store each visit locally with a unique ID and timestamp.
+- Display synced and pending states. The app uses a local fake sync stub; every third sync attempt fails for demonstration. A failed attempt remains pending and can be retried.
+- Retry pending visits from the visits screen. The app also tries pending visits when it loads.
 
-## Run
+## Visit outcomes
 
-```sh
+- Order placed
+- Follow-up needed
+- No order
+- Shop closed
+
+## Run the app
+
+Prerequisites: Flutter SDK and an Android or iOS device, emulator or simulator.
+
+```bash
 flutter pub get
 flutter run
 ```
 
-## Validate
+## Local storage and sync behavior
 
-```sh
-flutter analyze
-flutter test
-```
+Visits are serialized as JSON and saved in SharedPreferences. The sync endpoint is a local simulation, not a real server. When a simulated attempt succeeds, the visit is marked synced and saved again. When it fails, the visit stays stored locally in the pending state. Use Retry to try pending visits again.
+
+## What Could Be Improved Next
+
+ - Real Backend Integration: Replace the fake sync stub with a REST API.
+ - Better Storage: Consider SQLite or HIVE as the visit history grows.
