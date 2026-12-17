@@ -1,17 +1,24 @@
-# field_visit
+# Offline First Field Visit
 
-A new Flutter project.
+A Flutter app for field agents to record shop visits offline. Visits are saved on the device and queued for sync when connectivity is available.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Today's visits with synced, pending, and failed counts.
+- Visit form with shop name, outcome, optional note, and optional photo.
+- Local persistence with `shared_preferences` and app-local photo storage.
+- Connectivity-aware sync with retry status and duplicate-submission protection.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```sh
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Validate
+
+```sh
+flutter analyze
+flutter test
+```
